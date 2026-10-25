@@ -1,4 +1,5 @@
 const icons = {
+  soundcloud: '<rect width="32" height="32" rx="7" fill="#ff5500"/><path d="M5 19v3m3-6v7m3-10v11m3-12v12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M16 24V12a7 7 0 0 1 11 5 3.5 3.5 0 1 1 0 7Z" fill="#fff"/>',
   tiktok: '<rect width="32" height="32" rx="7" fill="#111"/><path d="M18 7v14a5 5 0 1 1-5-5m5-9c0 4 3 6 7 6" fill="none" stroke="#25f4ee" stroke-width="3.5" transform="translate(-1 1)"/><path d="M18 7v14a5 5 0 1 1-5-5m5-9c0 4 3 6 7 6" fill="none" stroke="#fe2c55" stroke-width="3.5" transform="translate(1)"/><path d="M18 7v14a5 5 0 1 1-5-5m5-9c0 4 3 6 7 6" fill="none" stroke="#fff" stroke-width="2.5"/>',
   amazon: '<rect width="32" height="32" rx="7" fill="#25c8d6"/><path d="M8 20c5 4 11 4 17 0m-4-1 4 1-1 4" fill="none" stroke="#123943" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10v8m0-6c0-3 4-3 4 0v6m0-6c0-3 4-3 4 0v6" fill="none" stroke="#123943" stroke-width="2" stroke-linecap="round"/>',
   deezer: '<image href="assets/deezer.png" width="32" height="32"/>',
@@ -18,6 +19,7 @@ const services = [
   {key:'youtube',name:'YouTube',action:'Ver video'},
   {key:'instagram',name:'Instagram',subtitle:'Reels · Usa este audio',action:'Usar audio'},
   {key:'tiktok',name:'TikTok',subtitle:'Usa este audio',action:'Usar audio'},
+  {key:'soundcloud',name:'SoundCloud',action:'Escuchar'},
   {key:'youtubeMusic',name:'YouTube Music',action:'Escuchar'}
 ];
 const platforms = document.querySelector('.platforms');

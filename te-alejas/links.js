@@ -5,6 +5,7 @@ window.RELEASE_LINKS = {
   deezer: 'https://link.deezer.com/s/34LK678lPPYYyzwtmr9DA',
   instagram: '',
   tiktok: '',
+  soundcloud: 'https://soundcloud.com/cinemonos/te-alejas',
   amazon: 'https://music.amazon.es/tracks/B0HNPVJPTX?marketplaceId=A1RKKUPIHCS9HS&musicTerritory=ES&ref=dm_sh_yBHSLgExFuYsvHhfhFUqH4hSP',
   youtubeMusic: '',
   tidal: 'https://tidal.com/album/571584475/u',

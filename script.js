@@ -1,3 +1,41 @@
+// Decode the visible images, CSS textures and fonts before revealing the stage.
+(async () => {
+  if (!document.documentElement.classList.contains('is-loading')) return;
+  const main = document.querySelector('.landing');
+  main.inert = true;
+  main.setAttribute('aria-busy', 'true');
+  try {
+    const backgrounds = new Set();
+    for (const element of [main, ...main.querySelectorAll('*')]) {
+      for (const pseudo of [null, '::before', '::after']) {
+        const background = getComputedStyle(element, pseudo).backgroundImage;
+        for (const match of background.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+          if (!match[1].startsWith('data:')) backgrounds.add(match[1]);
+        }
+      }
+    }
+    const textures = [...backgrounds].map(source => {
+      const image = new Image();
+      image.src = source;
+      return image.decode();
+    });
+    const fonts = document.fonts ? [
+      document.fonts.load('800 48px "Barlow Condensed"'),
+      document.fonts.load('700 16px Barlow'),
+      document.fonts.ready
+    ] : [];
+    await Promise.allSettled([
+      ...[...main.querySelectorAll('img')].map(image => image.decode()),
+      ...textures,
+      ...fonts
+    ]);
+    // Allow layout to settle before the first visible frame.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  } finally {
+    window.finishHomeLoading();
+  }
+})();
+
 const listenButton = document.querySelector('.paper-button');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let leaving = false;

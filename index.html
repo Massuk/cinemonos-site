@@ -4,10 +4,38 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171715"><meta name="description" content="Te alejas. El nuevo sencillo de Cinemonos.">
   <title>Cinemonos</title>
+  <style>
+    .site-loader{display:none}
+    html.is-loading .site-loader{display:flex;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;flex-direction:column;gap:22px;background:#171715;color:#e9e5d9;font:600 12px Arial,sans-serif;letter-spacing:4px}
+    html.is-loading .landing{visibility:hidden;opacity:0}
+    .loader-ring{width:44px;height:44px;border:2px solid #e9e5d926;border-top-color:#ed3466;border-radius:50%;animation:loader-spin .9s linear infinite}
+    @keyframes loader-spin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.loader-ring{animation:none;border-color:#ed3466}}
+  </style>
+  <script>
+    (() => {
+      document.documentElement.classList.add('is-loading');
+      let finished = false;
+      window.finishHomeLoading = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timeout);
+        document.documentElement.classList.remove('is-loading');
+        const main = document.querySelector('.landing');
+        if (main) { main.inert = false; main.removeAttribute('aria-busy'); }
+        document.querySelector('.site-loader')?.setAttribute('aria-hidden', 'true');
+      };
+      const timeout = setTimeout(window.finishHomeLoading, 8000);
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) window.finishHomeLoading();
+      });
+    })();
+  </script>
   <link rel="icon" href="assets/mono.png"><link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="site-loader" role="status" aria-live="polite"><span class="loader-ring" aria-hidden="true"></span><span>CARGANDO…</span></div>
   <main class="landing" aria-labelledby="artist">
     <div class="photo photo-left" role="img" aria-label="Fotos de Cinemonos en rosa y negro sobre papel rasgado"><div class="shot shot-top"><div class="shot-image"></div></div><div class="shot shot-bottom"><div class="shot-image"></div></div><i class="tape"></i></div>
     <div class="photo photo-right" aria-hidden="true"><div class="shot shot-top"><div class="shot-image"></div></div><div class="shot shot-bottom"><div class="shot-image"></div></div><i class="tape"></i></div>
