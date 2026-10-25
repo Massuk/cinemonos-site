@@ -28,6 +28,7 @@ for (const [key, link] of Object.entries(window.RELEASE_LINKS ?? {})) {
   const enabled = Boolean(url && /^https:\/\//i.test(url));
   const row = document.createElement(enabled ? 'a' : 'div');
   row.className = 'platform';
+  row.style.setProperty('--entry-index', platforms.children.length);
   if (enabled) {
     row.href = url;
     row.target = '_blank';

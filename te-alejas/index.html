@@ -8,6 +8,15 @@
   <meta property="og:title" content="Cinemonos — Te alejas">
   <meta property="og:description" content="Elige dónde escuchar. Hazla parte de tu historia.">
   <title>Cinemonos — Te alejas</title>
+  <script>
+    try {
+      const entryPath = sessionStorage.getItem('cinemonos-enter-release');
+      sessionStorage.removeItem('cinemonos-enter-release');
+      if (entryPath === location.pathname && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('from-home');
+      }
+    } catch {}
+  </script>
   <link rel="icon" href="assets/mono.png">
   <link rel="stylesheet" href="style.css">
   <script src="links.js" defer></script>
