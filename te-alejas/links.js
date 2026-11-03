@@ -3,7 +3,7 @@ window.RELEASE_LINKS = {
   apple: 'https://music.apple.com/es/song/te-alejas/6825897933',
   youtube: 'https://www.youtube.com/watch?v=0HXTvD1_m-w',
   deezer: 'https://link.deezer.com/s/34LK678lPPYYyzwtmr9DA',
-  instagram: '',
+  instagram: 'https://www.instagram.com/reels/audio/2179732729277677?vrfl=cW84aGxuaHdsYjQ1',
   tiktok: '',
   soundcloud: 'https://soundcloud.com/cinemonos/te-alejas',
   amazon: 'https://music.amazon.es/tracks/B0HNPVJPTX?marketplaceId=A1RKKUPIHCS9HS&musicTerritory=ES&ref=dm_sh_yBHSLgExFuYsvHhfhFUqH4hSP',
